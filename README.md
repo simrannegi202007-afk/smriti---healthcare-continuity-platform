@@ -165,3 +165,8 @@ The database automatically seeds a complete 2-year realistic medical journey for
 - **Backend:** Node.js, Express, better-sqlite3, Multer (with SHA-256 hashing), JSON Web Tokens (JWT), bcryptjs.
 - **Database:** SQLite (zero-config, high-performance WAL mode, stored in `server/data/smriti.db`).
 - **Safety Guardrails:** Disclaimers on all AI outputs; strict unauthenticated bounds on doctor summary expiration; transparent access auditing.
+
+## 👥 Team
+
+- **Simran Negi:** Application development and implementation (AI-assisted).
+- **Sneha Pal:** Research, ideation, and project planning.
