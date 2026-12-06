@@ -1,0 +1,8 @@
+{
+    "rewrites": [
+      {
+        "source": "/api/:path*",
+        "destination": "https://smriti-healthcare-continuity-platform-t5fx.onrender.com/api/:path*"
+      }
+    ]
+  }
