@@ -1,3 +1,5 @@
+🔗 **Live Demo:** [Open the website](https://smriti-healthcare-continuity-platfo-phi.vercel.app)
+
 # 🌿 Smriti (स्मृती / स्मृति) — Healthcare Continuity Platform for India
 
 > *"Your health, remembered."*  
