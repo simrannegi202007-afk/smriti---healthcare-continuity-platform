@@ -36,17 +36,26 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     async function initAuth() {
       try {
-        const storedToken = localStorage.getItem('smriti_token');
         const activeLang = localStorage.getItem('smriti_language') || 'en';
+        const storedToken = localStorage.getItem('smriti_token');
+        let loggedIn = false;
 
+        // Try the saved session first. If the token is stale (e.g. the server
+        // restarted and re-seeded), discard it and fall back to the demo login.
         if (storedToken) {
-          const res = await api.getMe();
-          setUser(res.user);
-          setProfile(res.user.profile);
-          if (res.user.settings?.font_size) setFontSize(res.user.settings.font_size);
-          if (res.user.settings?.simple_mode !== undefined) setSimpleMode(res.user.settings.simple_mode);
-          changeLanguage(activeLang);
-        } else {
+          try {
+            const res = await api.getMe();
+            setUser(res.user);
+            setProfile(res.user.profile);
+            if (res.user.settings?.font_size) setFontSize(res.user.settings.font_size);
+            if (res.user.settings?.simple_mode !== undefined) setSimpleMode(res.user.settings.simple_mode);
+            loggedIn = true;
+          } catch (e) {
+            localStorage.removeItem('smriti_token');
+          }
+        }
+
+        if (!loggedIn) {
           // Auto-login with Demo Patient Mrs. Sunita Sharma (62 yrs, Maharashtra)
           const loginRes = await api.login({ contact: '9820098200', password: 'password123' });
           localStorage.setItem('smriti_token', loginRes.token);
@@ -55,8 +64,9 @@ export function AuthProvider({ children }) {
           setProfile(loginRes.user.profile);
           if (loginRes.user.settings?.font_size) setFontSize(loginRes.user.settings.font_size);
           if (loginRes.user.settings?.simple_mode !== undefined) setSimpleMode(loginRes.user.settings.simple_mode);
-          changeLanguage(activeLang);
         }
+
+        changeLanguage(activeLang);
       } catch (err) {
         console.warn('Initial session check notice:', err);
       } finally {
